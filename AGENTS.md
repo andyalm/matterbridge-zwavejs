@@ -1,12 +1,16 @@
 # Matterbridge Plugin Development Rules
 
+## Package Manager
+
+This project uses **pnpm** (version pinned by the `packageManager` field in package.json). Do not use `npm install` or commit a `package-lock.json`. npm is only used to install matterbridge globally.
+
 ## Matterbridge Dependency — CRITICAL
 
-**NEVER** put `matterbridge` in `dependencies`, `devDependencies`, or `peerDependencies` in package.json. The PluginManager checks all three and will reject the plugin if found in any of them.
+**NEVER** put `matterbridge` in `dependencies`, `devDependencies`, or `peerDependencies` in package.json. The PluginManager checks every dependency field and will reject the plugin if it is found in any of them. That also means never running `pnpm add matterbridge`.
 
-For local development, use `npm link matterbridge` (or `npm run dev:link`) to create a symlink so TypeScript can resolve matterbridge types.
+For local development, install matterbridge globally (`npm install -g matterbridge`) and run `pnpm run dev:link`, which symlinks the global install into `node_modules/matterbridge` so TypeScript can resolve its types. Re-run it if `pnpm install` removes the symlink.
 
-**Important:** The PluginManager only checks `package.json` fields — it does NOT inspect `node_modules/`. Having a `matterbridge` symlink in `node_modules/` (from `npm link`) is fine and required for ESM import resolution at runtime.
+**Important:** The PluginManager only checks `package.json` fields — it does NOT inspect `node_modules/`. Having a `matterbridge` symlink in `node_modules/` is fine and required for ESM import resolution at runtime.
 
 ## Plugin Entry Point
 
@@ -39,16 +43,17 @@ The plugin config schema file must be named `matterbridge-zwavejs.schema.json` i
 Run these commands before every commit to ensure code is formatted and lint-clean:
 
 ```bash
-npm run format      # Auto-format with Prettier
-npm run lint:fix    # Auto-fix ESLint issues
+pnpm run format      # Auto-format with Prettier
+pnpm run lint:fix    # Auto-fix ESLint issues
 ```
 
 ## Build & Test (Local Development)
 
 ```bash
-npm run dev:link   # Link matterbridge for local development (one-time)
-npm run build      # TypeScript compilation
-npm test           # Run vitest tests
+pnpm install
+pnpm run dev:link   # Link matterbridge for local development (one-time)
+pnpm run build      # TypeScript compilation
+pnpm test           # Run vitest tests
 ```
 
 ## Testing Philosophy
@@ -67,10 +72,10 @@ Follow the **testing trophy** approach:
 
 ```bash
 # On host machine:
-npm run build                    # Compile TypeScript
+pnpm run build                   # Compile TypeScript
 
 # Inside Docker container (one-time setup):
-npm install --omit=dev           # Install runtime deps (ws)
+npm install --omit=dev           # Install runtime deps (ws); pnpm is not in the container
 npm link matterbridge            # Symlink for ESM import resolution at runtime
 # Do NOT delete node_modules/matterbridge — the plugin needs it to resolve imports
 ```

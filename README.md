@@ -95,7 +95,7 @@ Binary switches are automatically classified as a light, outlet, or switch based
 A utility script is included to list Z-Wave devices from your server, which is useful for finding node IDs for include/exclude filtering:
 
 ```bash
-npx jiti scripts/list-zwave-devices.ts --url ws://192.168.1.50:3000
+pnpm exec jiti scripts/list-zwave-devices.ts --url ws://192.168.1.50:3000
 ```
 
 Options:
@@ -106,10 +106,10 @@ Options:
 ## Development
 
 ```bash
-npm install
-npm run dev:link   # One-time: link matterbridge for local development
-npm run build
-npm test
+pnpm install
+pnpm run dev:link   # One-time: link matterbridge for local development
+pnpm run build
+pnpm test
 ```
 
 See the [Development Guide](docs/development.md) for full details on project setup, architecture, and contributing.

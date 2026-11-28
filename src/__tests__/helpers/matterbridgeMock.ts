@@ -19,7 +19,7 @@ export const occupancySensor = { name: 'occupancySensor', code: 0x0107 };
 export const waterLeakDetector = { name: 'waterLeakDetector', code: 0x0043 };
 
 // Stub MatterbridgeEndpoint constructor — returns a mock endpoint with all needed methods
-export const MatterbridgeEndpoint = vi.fn().mockImplementation(() => {
+export const MatterbridgeEndpoint = vi.fn().mockImplementation(function () {
   const attributes: Record<string, unknown> = {};
   const commandHandlers: Record<string, (...args: unknown[]) => Promise<void>> = {};
   return {

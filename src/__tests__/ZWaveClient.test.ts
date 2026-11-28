@@ -25,7 +25,7 @@ class MockWebSocket extends EventEmitter {
 }
 
 // The default export must act as a constructor AND have WebSocket.OPEN = 1
-const MockWSConstructor = vi.fn().mockImplementation(() => {
+const MockWSConstructor = vi.fn().mockImplementation(function () {
   const ws = new MockWebSocket();
   lastCreatedWs = ws;
   // Simulate async open (use queueMicrotask to avoid fake timer issues)

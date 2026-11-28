@@ -15,7 +15,7 @@ class FakeZWaveClient extends EventEmitter {
 let fakeClient: FakeZWaveClient;
 vi.mock('../zwave/ZWaveClient.js', () => {
   return {
-    ZWaveClient: vi.fn().mockImplementation(() => {
+    ZWaveClient: vi.fn().mockImplementation(function () {
       fakeClient = new FakeZWaveClient();
       return fakeClient;
     }),
